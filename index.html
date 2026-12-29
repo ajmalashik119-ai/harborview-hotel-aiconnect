@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harborview Hotel — AI Concierge Demo (TensorPass AI Connect)</title>
+    <meta
+      name="description"
+      content="Harborview Hotel demo site featuring a live AI concierge powered by TensorPass AI Connect and a stateless MCP server."
+    />
+    <link rel="mcp" href="/mcp/server-card" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+      data-aiconnect-script
+      defer
+    ></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Harborview Hotel Home">
+          <span class="brand-mark" aria-hidden="true">H</span>
+          <span class="brand-text">
+            <strong>Harborview Hotel</strong>
+            <small>Est. 1960</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#concierge">AI Concierge</a>
+          <a href="#rooms">Rooms</a>
+          <a href="#surroundings">Surroundings</a>
+          <a href="#heritage">Heritage</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            id="theme-toggle"
+            class="theme-btn"
+            type="button"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+          >
+            Dark
+          </button>
+          <a class="btn btn-primary btn-sm" href="#concierge">Ask AI</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="Welcome to Harborview Hotel">
+        <div class="hero-media" role="img" aria-label="Harborview Hotel illuminated at twilight beside the pool"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="container hero-content">
+          <p class="eyebrow">Coastal Sanctuary · Since 1960</p>
+          <h1>Serene stays, answered by your own AI.</h1>
+          <p class="hero-lead">
+            Explore our 30 air-conditioned rooms, villas, and nearby coastal landmarks — or ask the
+            <strong>AI Concierge</strong> using your own ChatGPT, Claude, Gemini, or OpenRouter account via
+            TensorPass AI Connect.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#concierge">Chat with AI Concierge</a>
+            <a class="btn btn-ghost" href="#rooms">Browse Rooms</a>
+          </div>
+          <ul class="hero-badges" aria-label="AI Connect highlights">
+            <li>Zero server LLM bill</li>
+            <li>Live MCP tools at <code>/api/mcp</code></li>
+            <li>Visitor-owned credentials</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="concierge" class="section concierge-section">
+        <div class="container concierge-grid">
+          <div class="concierge-copy">
+            <p class="eyebrow">Powered by TensorPass AI Connect</p>
+            <h2>Meet the AI Concierge</h2>
+            <p class="section-lead">
+              Every answer runs on the visitor’s own AI plan (via AI Wallet or OpenRouter) while reading live hotel
+              data directly from this server’s stateless MCP endpoint.
+            </p>
+            <div class="tool-list" aria-label="Available MCP tools">
+              <div class="tool-item">
+                <code>search_rooms</code>
+                <span>Filter rooms by category, budget, guests, or amenities.</span>
+              </div>
+              <div class="tool-item">
+                <code>get_surroundings</code>
+                <span>Find Harborview Beach, Old Town Temple, and Botanical Park by distance.</span>
+              </div>
+              <div class="tool-item">
+                <code>get_hotel_info</code>
+                <span>Look up check-in/out policies, amenities, heritage, and contact info.</span>
+              </div>
+            </div>
+            <p class="note-box">
+              <strong>Demo note:</strong> Install
+              <a href="https://tensorpass.app/wallet" target="_blank" rel="noreferrer">AI Wallet</a>
+              (or sign in with OpenRouter inside the chat) to ask a question. Add a
+              <code>TENSORPASS_SITE_KEY</code> environment variable to enable TensorPass free answers and Explore
+              discovery.
+            </p>
+          </div>
+
+          <div class="concierge-widget">
+            <aiconnect-chat
+              variant="inline"
+              mcp="/api/mcp"
+              locale="en"
+              heading="Harborview Hotel Concierge"
+              intro="Ask about rooms, nightly rates, nearby beaches & temples, or check-in policies."
+              placeholder="Ask about a room or nearby attraction..."
+              credit
+              system="You are the friendly concierge for Harborview Hotel (established 1960, 30 air-conditioned rooms). Always call search_rooms for room recommendations or pricing, get_surroundings for nearby attractions, and get_hotel_info for heritage, amenities, policies, or contact details before answering. Do not invent prices, rooms, or policies that the tools did not return. Answer concisely in the visitor's language."
+              suggestions='["Rooms under $130 for 2 guests", "Which room has a private pool?", "Attractions within 1.6 km", "What time is check-in and breakfast?"]'
+              tool-labels='{"search_rooms":"Checking rooms","get_surroundings":"Checking nearby attractions","get_hotel_info":"Reading hotel details"}'
+            ></aiconnect-chat>
+          </div>
+        </div>
+      </section>
+
+      <section id="rooms" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Stay With Us</p>
+              <h2>Rooms &amp; Villas</h2>
+            </div>
+            <div id="room-filters" class="filter-group" role="group" aria-label="Filter rooms by category">
+              <button class="filter-btn is-active" type="button" data-category="all">All</button>
+              <button class="filter-btn" type="button" data-category="suite">Suite</button>
+              <button class="filter-btn" type="button" data-category="villa">Villa</button>
+              <button class="filter-btn" type="button" data-category="pool">Pool View</button>
+              <button class="filter-btn" type="button" data-category="family">Family</button>
+            </div>
+          </div>
+
+          <div id="rooms-grid" class="card-grid" aria-live="polite">
+            <p class="loading-text">Loading rooms…</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="surroundings" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Explore Nearby</p>
+              <h2>Surroundings</h2>
+              <p class="section-lead">Coastal nature, culture, and calm gardens minutes from the front desk.</p>
+            </div>
+          </div>
+          <div id="surroundings-grid" class="card-grid card-grid-3">
+            <p class="loading-text">Loading nearby attractions…</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="heritage" class="section">
+        <div class="container heritage-grid">
+          <div class="heritage-text">
+            <p class="eyebrow">Our Story</p>
+            <h2>Heritage &amp; Amenities</h2>
+            <p id="hotel-summary" class="section-lead">
+              Welcoming travelers since 1960 with 30 air-conditioned rooms, on-site parking, dining, spa services,
+              and warm hospitality.
+            </p>
+            <ul id="amenities-list" class="amenities-list"></ul>
+          </div>
+          <div class="heritage-media">
+            <img src="img/tropical-villa.png" alt="Sunny beachfront villa and private deck at Harborview Hotel" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>Harborview Hotel</h3>
+          <p id="footer-tagline">Coastal calm, timeless hospitality since 1960.</p>
+          <p class="footer-meta">
+            Demo website built with
+            <a href="https://github.com/tensorpass/aiconnect" target="_blank" rel="noreferrer">TensorPass AI Connect</a>
+            and the Model Context Protocol (MCP).
+          </p>
+        </div>
+        <div>
+          <h4>Policies</h4>
+          <ul id="policies-list" class="footer-list"></ul>
+        </div>
+        <div>
+          <h4>Contact (Demo)</h4>
+          <ul id="contact-list" class="footer-list"></ul>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
