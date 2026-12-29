@@ -1,5 +1,7 @@
 # Harborview Hotel — TensorPass AI Connect Concierge Demo
 
+![Harborview Hotel AI Connect Concierge Demo](img/demo-preview.png)
+
 A modern hotel website featuring a live **AI Concierge** powered by [TensorPass AI Connect](https://github.com/tensorpass/aiconnect) and a stateless [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server.
 
 Visitors ask questions about rooms, nightly rates, nearby attractions, amenities, and hotel policies using **their own AI account** (ChatGPT, Claude, Gemini, OpenRouter, or API keys) through AI Wallet or the TensorPass app — **zero server-side LLM bill and zero provider keys on the server.**
